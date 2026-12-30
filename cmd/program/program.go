@@ -291,23 +291,17 @@ func (p *Project) CreateMainFile() error {
 		return err
 	}
 
-	// Install the correct package for the selected framework
+	// Collect framework, database driver, and godotenv packages so they are
+	// resolved in a single "go get -u" invocation.
+	goGetPackages := make([]string, 0, len(godotenvPackage)+4)
 	if p.ProjectType != flags.StandardLibrary {
-		err = utils.GoGetPackage(projectPath, p.FrameworkMap[p.ProjectType].packageName)
-		if err != nil {
-			log.Println("Could not install go dependency for the chosen framework")
-			return err
-		}
+		goGetPackages = append(goGetPackages, p.FrameworkMap[p.ProjectType].packageName...)
 	}
 
-	// Install the correct package for the selected driver
+	// Prepare the selected database driver files and queue its package
 	if p.DBDriver != "none" {
 		p.createDBDriverMap()
-		err = utils.GoGetPackage(projectPath, p.DBDriverMap[p.DBDriver].packageName)
-		if err != nil {
-			log.Println("Could not install go dependency for chosen driver")
-			return err
-		}
+		goGetPackages = append(goGetPackages, p.DBDriverMap[p.DBDriver].packageName...)
 
 		err = p.CreatePath(internalDatabasePath, projectPath)
 		if err != nil {
@@ -346,11 +340,11 @@ func (p *Project) CreateMainFile() error {
 		}
 	}
 
-	// Install the godotenv package
-	err = utils.GoGetPackage(projectPath, godotenvPackage)
+	// Install framework, database driver, and godotenv packages in one call
+	goGetPackages = append(goGetPackages, godotenvPackage...)
+	err = utils.GoGetPackage(projectPath, goGetPackages)
 	if err != nil {
-		log.Println("Could not install go dependency")
-
+		log.Println("Could not install go dependencies")
 		return err
 	}
 

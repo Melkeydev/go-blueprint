@@ -85,18 +85,16 @@ func InitGoMod(projectName string, appDir string) error {
 	return nil
 }
 
-// GoGetPackage runs "go get" for a given package in the
-// selected directory
+// GoGetPackage runs a single "go get -u" invocation for the given packages
+// in the selected directory.
 func GoGetPackage(appDir string, packages []string) error {
-	for _, packageName := range packages {
-		if err := ExecuteCmd("go",
-			[]string{"get", "-u", packageName},
-			appDir); err != nil {
-			return err
-		}
+	if len(packages) == 0 {
+		return nil
 	}
-
-	return nil
+	args := make([]string, 0, len(packages)+2)
+	args = append(args, "get", "-u")
+	args = append(args, packages...)
+	return ExecuteCmd("go", args, appDir)
 }
 
 // GoFmt runs "gofmt" in a selected directory using the
