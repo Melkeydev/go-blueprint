@@ -48,13 +48,13 @@ services:
       - "${BLUEPRINT_DB_PORT}:5432"
     volumes:
       - psql_volume_bp:/var/lib/postgresql/data
-    {{- if .AdvancedOptions.docker }}
     healthcheck:
       test: ["CMD-SHELL", "sh -c 'pg_isready -U ${BLUEPRINT_DB_USERNAME} -d ${BLUEPRINT_DB_DATABASE}'"]
       interval: 5s
       timeout: 5s
       retries: 3
       start_period: 15s
+    {{- if .AdvancedOptions.docker }}
     networks:
       - blueprint
     {{- end }}

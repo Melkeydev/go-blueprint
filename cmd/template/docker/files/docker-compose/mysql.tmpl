@@ -48,13 +48,13 @@ services:
       - "${BLUEPRINT_DB_PORT}:3306"
     volumes:
       - mysql_volume_bp:/var/lib/mysql
-    {{- if .AdvancedOptions.docker }}
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "${BLUEPRINT_DB_HOST}", "-u", "${BLUEPRINT_DB_USERNAME}", "--password=${BLUEPRINT_DB_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 3
-      start_period: 15s 
+      start_period: 15s
+    {{- if .AdvancedOptions.docker }}
     networks:
       - blueprint
     {{- end }}
