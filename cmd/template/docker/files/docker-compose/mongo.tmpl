@@ -45,13 +45,13 @@ services:
       - "${BLUEPRINT_DB_PORT}:27017"
     volumes:
       - mongo_volume_bp:/data/db
-    {{- if .AdvancedOptions.docker }}
     healthcheck:
       test: ["CMD","mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 5s
       timeout: 5s
       retries: 3
       start_period: 15s
+    {{- if .AdvancedOptions.docker }}
     networks:
       - blueprint
     {{- end }}

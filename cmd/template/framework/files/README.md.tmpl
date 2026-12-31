@@ -23,7 +23,18 @@ Run the application
 make run
 ```
 
+{{- if and (ne .DBDriver "none") (ne .DBDriver "sqlite") }}
+
+Start the database and run the Go server locally with Air
+```bash
+make dev
+```
+
+Requires Docker Compose with `up --wait` support. Press Ctrl+C to stop Air.
+The database stays running until you stop it with `make docker-down`.
+{{- end }}
 {{- if or .AdvancedOptions.docker (and (ne .DBDriver "none") (ne .DBDriver "sqlite")) }}
+
 Create DB container
 ```bash
 make docker-run

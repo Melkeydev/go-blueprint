@@ -34,6 +34,14 @@ Builds the Go application and generates assets with `templ` and `tailwind`, if t
 
 Runs the Go application by executing the `cmd/api/main.go` file and npm install with run dev if React flag is used.
 
+***`dev`***
+
+Run `make dev` to start the project's PostgreSQL, MySQL, MongoDB, Redis, or ScyllaDB service and run the Go server locally with Air. SQLite and projects without a database do not need a container and can use `make watch` directly.
+
+This target requires Docker Compose with `up --wait` support. It starts only the database and runs `make watch` once the database passes its health check. If startup fails, Air does not start.
+
+With the Docker option enabled, the local server connects to the published database port on localhost without changing the container address in `.env`. The app and frontend containers are not started. Press Ctrl+C to stop Air. The database stays available between runs. Use `make docker-down` to stop the project's Compose services.
+
 ***`docker-run`*** and ***`docker-down`***
 
 These targets manage a database container:
